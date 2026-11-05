@@ -1,0 +1,132 @@
+HOUSE GLB OUTLIER INVESTIGATION
+Generated UTC: 2026-11-04T13:08:09.4125493Z
+Asset: Assets/_Project/Materials/Desain Rumah.glb
+NO MODIFICATION: imported prefab instantiated temporarily at identity transform; instance destroyed after measurement.
+Renderer count: 102
+
+RANKED RENDERERS BY BOUNDS VOLUME (largest first)
+1. Material2_38 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_38 | bounds=(275.5906,511.8111,164.3701) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=0
+2. Material2_2 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_2 | bounds=(231.1828,336.0638,222.7185) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=48168
+3. Material4_2 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material4_2 | bounds=(231.1828,336.0638,222.7185) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material4 | triangles=0
+4. Material2_42 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_42 | bounds=(231.1828,336.0638,222.7185) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=4296
+5. Material4_0 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material4_0 | bounds=(187.0079,269.8298,221.9311) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material4 | triangles=0
+6. Material2_8 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_8 | bounds=(204.7245,283.6093,136.8110) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=1198
+7. Material2_4 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_4 | bounds=(202.7559,281.6408,135.8268) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=1226
+8. Material2_6 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_6 | bounds=(202.7559,281.6408,118.1102) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=1270
+9. Material3_4 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_4 | bounds=(229.4014,303.2203,66.2225) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=21
+10. Material3_49 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_49 | bounds=(186.0985,137.7475,130.9055) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=134
+11. Material2_7 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_7 | bounds=(275.5906,511.8111,23.6221) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=123
+12. Material3_0 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_0 | bounds=(275.5906,511.8111,23.6221) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=123
+13. Material3_13 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_13 | bounds=(171.9291,242.2707,76.8504) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=2262
+14. Material2_37 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_37 | bounds=(171.2471,265.4821,69.9603) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=104
+15. Material2_5 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_5 | bounds=(98.4252,230.3150,135.8268) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=148
+16. Material3_14 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_14 | bounds=(167.9921,265.4821,58.3350) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=240
+17. Material2_3 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_3 | bounds=(275.5906,511.8110,16.5354) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=373
+18. Material3_50 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_50 | bounds=(156.4411,147.6141,57.6947) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=0
+19. Material3_15 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_15 | bounds=(50.2756,160.2363,91.3386) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=5424
+20. Material4_1 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material4_1 | bounds=(50.2756,160.2363,91.3386) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material4 | triangles=0
+21. Material3_31 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_31 | bounds=(83.5920,95.6005,35.4331) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=94
+22. Material2 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2 | bounds=(94.0930,60.0828,37.7562) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=47572
+23. Material2_10 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_10 | bounds=(89.9423,47.6575,47.0712) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=27450
+24. Material2_1 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_1 | bounds=(100.6970,57.5243,32.8182) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=17419
+25. Material3_18 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_18 | bounds=(55.1181,86.6142,39.3701) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=156
+26. Material3_20 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_20 | bounds=(24.0157,92.5197,84.2520) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=2110
+27. Material2_0 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_0 | bounds=(96.8263,52.1893,32.8182) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=47995
+28. Material3_47 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_47 | bounds=(60.7480,87.0079,22.0472) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=618
+29. Material3_1 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_1 | bounds=(275.5906,511.8110,0.7874) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=21
+30. Material2_9 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_9 | bounds=(83.0902,35.2312,30.9631) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=2772
+31. Material2_40 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_40 | bounds=(52.8083,79.0225,20.5038) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=1974
+32. Material2_13 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_13 | bounds=(86.9940,52.5094,18.1898) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=36764
+33. Material3 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3 | bounds=(5.9055,112.2279,118.1102) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=12
+34. Material3_16 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_16 | bounds=(49.2513,155.6686,9.8147) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=2124
+35. Material3_10 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_10 | bounds=(106.2992,55.1181,12.7952) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=30
+36. Material3_32 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_32 | bounds=(77.6865,78.7402,11.8110) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=28
+37. Material2_14 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_14 | bounds=(65.9200,40.4678,22.6837) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=36442
+38. Material3_19 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_19 | bounds=(47.2428,78.7401,16.0058) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=128
+39. Material3_45 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_45 | bounds=(59.5891,76.7812,12.8188) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=9182
+40. Material2_33 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_33 | bounds=(59.5891,76.7812,12.8188) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=9182
+41. Material2_15 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_15 | bounds=(91.1702,39.7816,15.0018) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=36397
+42. Material2_12 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_12 | bounds=(77.6211,38.7064,14.9977) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=36551
+43. Material2_11 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_11 | bounds=(54.0026,40.2873,16.0417) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=36568
+44. Material3_29 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_29 | bounds=(23.6220,47.2441,29.5276) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=744
+45. Material2_39 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_39 | bounds=(30.2142,69.9050,14.5680) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=12496
+46. Material2_35 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_35 | bounds=(20.7535,23.2284,49.8508) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=18118
+47. Material2_16 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_16 | bounds=(55.6207,39.3840,9.8902) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=23828
+48. Material2_24 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_24 | bounds=(14.1732,36.6662,37.6116) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=6516
+49. Material3_12 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_12 | bounds=(108.4645,8.2677,19.6851) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=74
+50. Material3_52 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_52 | bounds=(30.8713,17.9922,31.4996) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=25539
+51. Material3_3 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_3 | bounds=(98.8189,44.8819,3.9370) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=24
+52. Material2_23 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_23 | bounds=(24.6296,24.1273,27.3152) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=1044
+53. Material3_46 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_46 | bounds=(30.2142,69.9050,7.1821) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=688
+54. Material2_41 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_41 | bounds=(16.6867,73.7703,5.6798) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=11613
+55. Material3_44 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_44 | bounds=(16.5982,69.8970,4.9852) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=1897
+56. Material2_32 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_32 | bounds=(13.0427,51.9617,5.5210) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=35120
+57. Material3_38 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_38 | bounds=(11.7362,16.8603,15.7480) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=22
+58. Material3_22 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_22 | bounds=(24.0157,92.5197,1.3199) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=84
+59. Material2_36 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_36 | bounds=(8.6614,18.5868,14.3185) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=6166
+60. Material3_21 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_21 | bounds=(19.7185,21.0122,3.5433) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=298
+61. Material3_28 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_28 | bounds=(2.0525,24.1273,27.3152) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=598
+62. Material3_5 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_5 | bounds=(110.8267,10.6299,1.0865) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=32
+63. Material2_20 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_20 | bounds=(18.5507,22.6517,1.9704) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=33896
+64. Material2_19 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_19 | bounds=(23.2613,24.0658,1.4525) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=1511
+65. Material3_30 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_30 | bounds=(13.2874,36.4016,0.9842) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=1184
+66. Material2_30 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_30 | bounds=(4.3468,4.6354,12.0733) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=6
+67. Material2_31 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_31 | bounds=(4.3468,4.6354,12.0733) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=6
+68. Material2_34 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_34 | bounds=(13.8519,30.3150,0.5512) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=16
+69. Material2_18 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_18 | bounds=(4.8582,5.8806,7.1178) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=1872
+70. Material3_25 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_25 | bounds=(13.4106,16.8679,0.6315) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=192
+71. Material3_43 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_43 | bounds=(4.3468,4.3482,2.6199) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=8
+72. Material3_27 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_27 | bounds=(1.2066,24.0587,0.9473) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=47
+73. Material2_26 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_26 | bounds=(2.0732,2.0626,4.4334) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=1872
+74. Material3_24 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_24 | bounds=(1.6829,9.2871,0.6620) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=1392
+75. Material3_36 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_36 | bounds=(4.8121,3.9958,0.3661) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=600
+76. Material2_27 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_27 | bounds=(2.1804,2.1692,1.4418) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=1124
+77. Material2_22 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_22 | bounds=(4.1586,1.3774,0.9473) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=50
+78. Material3_35 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_35 | bounds=(4.8386,4.0222,0.2387) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=1170
+79. Material3_39 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_39 | bounds=(2.1804,2.1692,0.9527) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=796
+80. Material3_51 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_51 | bounds=(3.9355,2.6576,0.2350) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=55
+81. Material2_28 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_28 | bounds=(1.7883,1.7792,0.4890) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=262
+82. Material3_17 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_17 | bounds=(2.0401,0.5291,0.9843) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=1837
+83. Material2_17 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_17 | bounds=(1.5670,0.3937,1.0228) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=3548
+84. Material2_29 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_29 | bounds=(0.6293,0.6293,1.4862) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=664
+85. Material2_21 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_21 | bounds=(0.3102,0.7047,1.4262) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=388
+86. Material3_34 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_34 | bounds=(0.7713,1.3358,0.0633) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=44
+87. Material3_37 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_37 | bounds=(0.4031,0.6291,0.0276) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=168
+88. Material3_2 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_2 | bounds=(275.5906,511.8110,0.0000) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=26
+89. Material3_6 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_6 | bounds=(92.5197,230.4597,0.0000) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=5
+90. Material3_7 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_7 | bounds=(98.4252,98.4252,0.0000) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=9
+91. Material3_8 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_8 | bounds=(98.4252,125.0000,0.0000) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=10
+92. Material3_9 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_9 | bounds=(53.1496,33.4645,0.0000) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=2
+93. Material3_11 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_11 | bounds=(114.1732,74.8032,0.0000) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=16
+94. Material3_23 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_23 | bounds=(0.0000,87.2324,28.3848) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=96
+95. Material3_26 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_26 | bounds=(13.4106,16.8679,0.0000) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=88
+96. Material3_33 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_33 | bounds=(0.0000,78.7402,0.3937) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=2
+97. Material2_25 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_25 | bounds=(3.5618,3.1995,0.0000) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material2 | triangles=4
+98. Material3_40 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_40 | bounds=(4.3468,0.0000,12.0733) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=2
+99. Material3_41 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_41 | bounds=(0.0000,4.6354,12.0733) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=2
+100. Material3_42 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_42 | bounds=(4.3468,0.0000,2.6199) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=2
+101. Material4 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material4 | bounds=(0.0000,4.3482,2.6199) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material4 | triangles=2
+102. Material3_48 | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_48 | bounds=(3.1496,0.0000,3.1496) | world=(0.0000,0.0000,0.0000) | local=(0.0000,0.0000,0.0000) | mesh=Material3 | triangles=24
+
+OUTLIER ANALYSIS
+Material2_38 | bounds=(275.5906,511.8111,164.3701) | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_38
+Material2_2 | bounds=(231.1828,336.0638,222.7185) | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_2
+Material4_2 | bounds=(231.1828,336.0638,222.7185) | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material4_2
+Material2_42 | bounds=(231.1828,336.0638,222.7185) | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_42
+Material4_0 | bounds=(187.0079,269.8298,221.9311) | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material4_0
+Material2_8 | bounds=(204.7245,283.6093,136.8110) | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_8
+Material2_4 | bounds=(202.7559,281.6408,135.8268) | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_4
+Material2_6 | bounds=(202.7559,281.6408,118.1102) | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material2_6
+Material3_4 | bounds=(229.4014,303.2203,66.2225) | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_4
+Material3_49 | bounds=(186.0985,137.7475,130.9055) | hierarchy=__HouseOutlierInvestigation__/Collada visual scene group/Material3_49
+
+AUTOMATIC IDENTIFICATION LIMITS
+The imported renderer names and geometry bounds do not provide reliable semantic labels for door, window, floor, roof, wall, or ceiling.
+These parts are marked NOT IDENTIFIED unless their imported names/bounds provide unambiguous evidence; no semantic guess is made.
+The large renderer is a likely detached/combined geometry outlier, but Blender/source inspection is required before deciding whether it is unintended.
+
+RECOMMENDATION
+Do not rescale the whole model yet. First inspect the ranked outlier and its source mesh in Blender or the GLB hierarchy.
+If Material2_42 is detached decoration/hidden geometry, isolate or remove it in the source asset and re-export a clean GLB; do not edit this imported asset in Unity.
+If the outlier is intentional terrain/yard geometry, keep it as a separate environment asset rather than using it to define architectural scale.
+No scale, mesh, material, position, scene, or original GLB changes were performed.
