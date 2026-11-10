@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49cb4ed293d8b1f4eac7acaf5e793fb1, type: 3}
+  m_Name: MVP_AbuRules
+  m_EditorClassIdentifier: 
+  washSeconds: 5
+  electricalRecoverySeconds: 8
+  goldSafety: 85
+  goldCleanliness: 90
+  goldSeconds: 300
+  silverSafety: 70
+  silverCleanliness: 75
+  bronzeSafety: 50
+  bronzeCleanliness: 60
+  penalties:
+  - code: P-01
+    points: 15
+    cap: 15
+  - code: P-02
+    points: 25
+    cap: 25
+  - code: P-03
+    points: 10
+    cap: 10
+  - code: P-04
+    points: 10
+    cap: 10
+  - code: P-06
+    points: 10
+    cap: 30
+  - code: P-10
+    points: 25
+    cap: 25
+  - code: P-10-T
+    points: 10
+    cap: 10
+  - code: P-12
+    points: 8
+    cap: 8
+  - code: P-13
+    points: 8
+    cap: 8
