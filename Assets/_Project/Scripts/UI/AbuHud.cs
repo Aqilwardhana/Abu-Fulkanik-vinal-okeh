@@ -15,6 +15,7 @@ namespace Kelompok7.AbuVulkanik
         public GameObject resultPanel;
         public GameObject pausePanel;
         public GameObject validatePPE;
+        public GameObject gameplayPanel;
         private float nextRefresh;
         private void Update() { if (Time.unscaledTime >= nextRefresh) { nextRefresh = Time.unscaledTime + .15f; Refresh(); } }
         public void Refresh()
@@ -23,6 +24,8 @@ namespace Kelompok7.AbuVulkanik
             menuPanel.SetActive(session.Phase == GamePhase.Menu);
             resultPanel.SetActive(session.Phase == GamePhase.Results);
             pausePanel.SetActive(session.Paused);
+            if (gameplayPanel != null)
+                gameplayPanel.SetActive(session.Phase != GamePhase.Menu && session.Phase != GamePhase.Results && !session.Paused);
             validatePPE.SetActive(session.Phase == GamePhase.PPE && !session.Paused);
             string[] names = { "MENU UTAMA", "1 / 4 - PERSIAPAN APD", "2 / 4 - BASAHI LALU SAPU", "3 / 4 - PEMBERSIHAN DALAM RUANG", "4 / 4 - LIMBAH DAN HIGIENITAS", "HASIL SESI" };
             stageText.text = (session.Paused ? "JEDA - " : "") + names[(int)session.Phase];
