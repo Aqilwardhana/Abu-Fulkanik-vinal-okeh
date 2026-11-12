@@ -28,7 +28,7 @@ namespace Kelompok7.AbuVulkanik
             menuPanel.SetActive(session.Phase == GamePhase.Menu && (session.locations == null || !session.locations.IsTransitioning));
             resultPanel.SetActive(session.Phase == GamePhase.Results);
             pausePanel.SetActive(session.Paused);
-            bool compactRoom = session.Phase == GamePhase.PPE && roomObjectiveHUD != null;
+            bool compactRoom = (session.Phase == GamePhase.PPE || session.Phase == GamePhase.Outside) && roomObjectiveHUD != null;
             if (roomObjectiveHUD != null) roomObjectiveHUD.SetActive(compactRoom && !session.Paused);
             if (gameplayPanel != null)
                 gameplayPanel.SetActive(session.Phase != GamePhase.Menu && session.Phase != GamePhase.Results && !session.Paused && !compactRoom);
@@ -39,7 +39,9 @@ namespace Kelompok7.AbuVulkanik
             guideText.text = session.LastFeedback;
             if (compactRoom)
             {
-                roomObjectiveText.text = "Temukan meja APD.\nKenakan perlengkapan keselamatan.";
+                roomObjectiveText.text = session.Phase == GamePhase.PPE
+                    ? "Genggam APD (G), lalu tekan F.\nLengkapi perlengkapan keselamatan."
+                    : "Jelajahi halaman depan.\nWASD bergerak; lepaskan untuk berhenti.";
                 roomChecklistText.text = "N95 " + AbuSession.Mark(session.MaskOn) + " | Goggles " + AbuSession.Mark(session.GogglesOn)
                     + "\nSarung tangan " + AbuSession.Mark(session.GlovesOn);
                 roomFeedbackText.text = session.LastFeedback;

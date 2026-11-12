@@ -15,6 +15,7 @@ namespace Kelompok7.AbuVulkanik
         public CanvasGroup fadeCanvas;
         [Min(.05f)] public float fadeSeconds = .22f;
         [Min(0)] public float livingRoomEyeHeight;
+        [Min(0)] public float frontYardEyeHeight;
         public Vector3 livingRoomPresentationOffset;
         [Min(.1f)] public float livingRoomPresentationScale = 1f;
         public bool IsTransitioning { get; private set; }
@@ -55,13 +56,15 @@ namespace Kelompok7.AbuVulkanik
                 if (controllerEnabled) controller.enabled = false;
                 try
                 {
-                    // The imported living room is low. Adjust the offset, never the tracked camera pose.
+                    // Adjust the rig offset to the configured eye height, never the tracked camera pose.
                     var offset = origin.CameraFloorOffsetObject.transform;
                     if (!capturedFloorOffset) { normalFloorOffset = offset.localPosition.y; capturedFloorOffset = true; }
-                    if (destination == livingRoomPoint && livingRoomEyeHeight > 0)
+                    float targetEyeHeight = destination == livingRoomPoint ? livingRoomEyeHeight
+                        : destination == frontYardPoint ? frontYardEyeHeight : 0;
+                    if (targetEyeHeight > 0)
                     {
                         float currentHeight = Vector3.Dot(origin.Camera.transform.position - origin.transform.position, Vector3.up);
-                        offset.position += Vector3.up * (livingRoomEyeHeight - currentHeight);
+                        offset.position += Vector3.up * (targetEyeHeight - currentHeight);
                     }
                     else
                     {
@@ -71,8 +74,16 @@ namespace Kelompok7.AbuVulkanik
                     float eyeHeight = Vector3.Dot(origin.Camera.transform.position - origin.transform.position, Vector3.up);
                     origin.MatchOriginUpCameraForward(Vector3.up, destination.forward);
                     origin.MoveCameraToWorldLocation(destination.position + Vector3.up * eyeHeight);
+                    if (controller != null)
+                    {
+                        controller.height = Mathf.Max(controller.radius * 2, eyeHeight - .02f);
+                        var head = origin.transform.InverseTransformPoint(origin.Camera.transform.position);
+                        controller.center = new Vector3(head.x, controller.height * .5f, head.z);
+                    }
                 }
                 finally { if (controllerEnabled) controller.enabled = true; }
+                foreach (var item in FindObjectsByType<AbuItem>(FindObjectsSortMode.None))
+                    if (item.session == session) item.RefreshPlayerCollision();
                 PlacePresentation(destination);
                 Physics.SyncTransforms();
                 ArrivalCount++;

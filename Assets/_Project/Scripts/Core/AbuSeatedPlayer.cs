@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Linq;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion.Movement;
 using UnityEngine.InputSystem;
@@ -6,7 +7,7 @@ using UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation;
 
 namespace Kelompok7.AbuVulkanik
 {
-    /// <summary>Seated tracking, with optional collision-based exploration of the living room.</summary>
+    /// <summary>Seated tracking and collision-based exploration of the room and courtyard.</summary>
     [DefaultExecutionOrder(-200)]
     public sealed class AbuSeatedPlayer : MonoBehaviour
     {
@@ -14,12 +15,39 @@ namespace Kelompok7.AbuVulkanik
         public AbuSession session;
         public bool enableRoomExploration;
         private ContinuousMoveProvider moveProvider;
-        public bool RoomExplorationActive => enableRoomExploration && session != null && session.Phase == GamePhase.PPE && session.CanAct;
+        private InputAction equipHeldAction;
+        private Transform leftController;
+        private Transform rightController;
+        public bool RoomExplorationActive => enableRoomExploration && session != null
+            && (session.Phase == GamePhase.PPE || session.Phase == GamePhase.Outside) && session.CanAct;
+        private void OnEnable()
+        {
+            if (equipHeldAction == null)
+            {
+                equipHeldAction = new InputAction("Equip Held PPE", InputActionType.Button, "<Keyboard>/f");
+                equipHeldAction.performed += EquipHeld;
+            }
+            equipHeldAction.Enable();
+        }
         private void Start()
         {
             foreach (var provider in GetComponentsInChildren<LocomotionProvider>(true)) provider.enabled = false;
             moveProvider = GetComponentInChildren<ContinuousMoveProvider>(true);
             simulator = FindFirstObjectByType<XRDeviceSimulator>();
+            leftController = GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Left Controller");
+            rightController = GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Right Controller");
+        }
+
+        private void EquipHeld(InputAction.CallbackContext context)
+        {
+            if (session == null || session.Phase != GamePhase.PPE || !session.CanAct) return;
+            var held = FindObjectsByType<AbuItem>(FindObjectsSortMode.None).Where(i => i.session == session && !i.IsWorn
+                && i.kind != ItemKind.Waste && (i.IsHeldBy(leftController) || i.IsHeldBy(rightController))).ToArray();
+            var keyboard = Keyboard.current;
+            var preferred = keyboard != null && keyboard.spaceKey.isPressed ? rightController : leftController;
+            var item = held.FirstOrDefault(i => i.IsHeldBy(preferred)) ?? held.FirstOrDefault();
+            if (item == null) { session.Say("Genggam APD dengan G, lalu tekan F."); return; }
+            item.TryEquipHeld(true);
         }
 
         private void Update()
@@ -45,10 +73,12 @@ namespace Kelompok7.AbuVulkanik
 
         private void OnDisable()
         {
+            if (equipHeldAction != null) equipHeldAction.Disable();
             if (simulator == null) return;
             SetEnabled(simulator.mouseDeltaAction, true); SetEnabled(simulator.mouseScrollAction, true);
             SetEnabled(simulator.keyboardXTranslateAction, true); SetEnabled(simulator.keyboardYTranslateAction, true);
             SetEnabled(simulator.keyboardZTranslateAction, true);
         }
+        private void OnDestroy() { if (equipHeldAction != null) equipHeldAction.Dispose(); }
     }
 }

@@ -103,7 +103,7 @@ namespace Kelompok7.AbuVulkanik
             if (!CanAct) return;
             if (command == GameCommand.ValidatePPE && Phase == GamePhase.PPE)
             {
-                if (!MaskOn) { Warn("P-02", "Belum memakai masker N95. Ambil N95, tekan trigger untuk mengenakannya."); return; }
+                if (!MaskOn) { Warn("P-02", "N95 belum dipakai. Genggam N95 dengan G, lalu tekan F."); return; }
                 if (!GogglesOn) { Warn("P-03", "Mata belum terlindungi. Gunakan goggles tertutup."); return; }
                 if (!GlovesOn) { Warn("P-04", "Tangan belum terlindungi. Kenakan sarung tangan."); return; }
                 SetPhase(GamePhase.Outside);
@@ -133,11 +133,11 @@ namespace Kelompok7.AbuVulkanik
                 case ItemKind.Mask: MaskOn = true; break;
                 case ItemKind.Goggles: GogglesOn = true; break;
                 case ItemKind.Gloves: GlovesOn = true; break;
-                case ItemKind.ClothMask: Warn("P-01", "Masker kain bukan pengganti respirator N95/FFP2 untuk abu halus. Ganti dengan N95."); return false;
+                case ItemKind.ClothMask: Warn("P-01", "Masker kain tidak cukup untuk abu halus. Pilih N95/FFP2."); return false;
                 case ItemKind.Sunglasses: Warn("P-03", "Kacamata hitam tidak menutup sisi mata. Pilih goggles tertutup."); return false;
                 default: return false;
             }
-            Say("APD dikenakan. Napas: " + Mark(MaskOn) + " | Mata: " + Mark(GogglesOn) + " | Tangan: " + Mark(GlovesOn));
+            Say(item.name + " dikenakan.");
             return true;
         }
 
@@ -150,7 +150,7 @@ namespace Kelompok7.AbuVulkanik
                 case ItemKind.Gloves: GlovesOn = false; break;
                 default: return;
             }
-            if (Phase == GamePhase.PPE) Say(item.name + " dilepas. Dekatkan kembali ke wajah/tangan dan tekan trigger untuk memakai.");
+            if (Phase == GamePhase.PPE) Say(item.name + " dilepas. Genggam dan tekan F untuk memakai lagi.");
         }
 
         public void TripElectronics()
@@ -235,8 +235,8 @@ namespace Kelompok7.AbuVulkanik
             for (int i = 0; i < stageRoots.Length; i++) stageRoots[i].SetActive((int)phase == i + 1);
             toolRack.SetActive(phase == GamePhase.Outside || phase == GamePhase.Inside);
             foreach (var tool in tools) tool.gameObject.SetActive(tool.kind == ToolKind.Sprayer || (tool.kind == ToolKind.Broom ? phase == GamePhase.Outside : phase == GamePhase.Inside));
-            if (phase == GamePhase.PPE) Say("Dekati meja APD. Genggam, dekatkan ke wajah/tangan, lalu tekan trigger. Genggam APD yang terpasang untuk melepasnya.");
-            if (phase == GamePhase.Outside) Say("HALAMAN RUMAH BESAR. Lihat abu di paving bawah. Genggam sprayer + trigger sampai abu gelap, lalu gerakkan kepala sapu pada abu basah. Jangan menyapu kering.");
+            if (phase == GamePhase.PPE) Say("Genggam APD dengan G, lalu tekan F. Genggam APD terpasang untuk melepasnya.");
+            if (phase == GamePhase.Outside) Say("Tiba di halaman depan. WASD untuk menjelajah. Abu baru masih dalam tahap penataan.");
             if (phase == GamePhase.Inside) Say("Matikan listrik di MCB. Celup ujung lap ke mangkuk air, lalu usap abu pada meja dan perangkat. Jangan semprot elektronik.");
             if (phase == GamePhase.Waste) Say("Abu telah dikumpulkan menjadi 3 bungkusan basah. Genggam dan lepaskan ke karung, ikat, lalu cuci tangan.");
             if (phase == GamePhase.Results) { feedback.Calm(); Say("Sesi selesai. Terapkan urutan APD - basahi - bersihkan - limbah tertutup - cuci tangan. Ini simulasi edukasi, bukan instruksi klinis."); }

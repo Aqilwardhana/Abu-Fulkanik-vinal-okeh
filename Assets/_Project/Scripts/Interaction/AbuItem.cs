@@ -30,6 +30,7 @@ namespace Kelompok7.AbuVulkanik
         private bool initialized;
         private bool hidePending;
         private bool wearPending;
+        private bool equipAttemptedThisGrab;
         private bool originalKinematic;
         private bool originalGravity;
         private float regrabAfter;
@@ -45,6 +46,7 @@ namespace Kelompok7.AbuVulkanik
 
         private void Awake() { Initialize(); }
         private void OnEnable() { if (initialized) IgnorePlayerCollision(); }
+        public void RefreshPlayerCollision() { if (initialized) IgnorePlayerCollision(); }
         private void IgnorePlayerCollision()
         {
             if (kind == ItemKind.Waste || session == null || session.player == null) return;
@@ -72,23 +74,36 @@ namespace Kelompok7.AbuVulkanik
 
         private void Use(ActivateEventArgs args)
         {
-            if (!Grab.isSelected || IsWorn) return;
+            TryEquipHeld(false);
+        }
+
+        public bool IsHeldBy(Transform controller) => controller != null && Grab != null && Grab.isSelected
+            && Grab.interactorsSelecting.Any(i => i.transform.IsChildOf(controller));
+
+        public bool TryEquipHeld(bool ignoreProximity)
+        {
+            if (Grab == null || !Grab.isSelected || IsWorn || wearPending || hidePending || equipAttemptedThisGrab
+                || !session.CanAct || session.Phase != GamePhase.PPE) return false;
             bool correct = kind == ItemKind.Mask || kind == ItemKind.Goggles || kind == ItemKind.Gloves;
-            if (correct && wearAnchor != null && requireWearProximity
+            if (!ignoreProximity && correct && wearAnchor != null && requireWearProximity
                 && Vector3.Distance(transform.position, wearAnchor.position) > wearDistance)
             {
-                session.Say("Dekatkan " + name + " ke " + (kind == ItemKind.Gloves ? "tangan" : "wajah") + ", lalu tekan trigger.");
-                return;
+                session.Say("Simulator: genggam APD dengan G, lalu tekan F untuk memakai.");
+                return false;
             }
+            equipAttemptedThisGrab = true;
             if (session.Equip(this))
             {
                 if (wearAnchor != null) wearPending = true;
                 else hidePending = true; // Preserve the legacy interaction in other scenes.
+                return true;
             }
+            return false;
         }
 
         private void OnGrab(SelectEnterEventArgs args)
         {
+            equipAttemptedThisGrab = false;
             if (!IsWorn) return;
             IsWorn = false;
             transform.SetParent(homeParent, true);
@@ -155,7 +170,7 @@ namespace Kelompok7.AbuVulkanik
             if (Grab.isSelected && Grab.interactionManager != null)
                 foreach (var hand in Grab.interactorsSelecting.ToArray()) Grab.interactionManager.SelectExit(hand, Grab);
             if (IsWorn) session.Unequip(this);
-            IsWorn = wearPending = false; Grab.enabled = true;
+            IsWorn = wearPending = equipAttemptedThisGrab = false; Grab.enabled = true;
             transform.SetParent(homeParent, true);
             body.isKinematic = originalKinematic; body.useGravity = originalGravity;
             RestoreVisuals();

@@ -10,6 +10,13 @@ namespace Kelompok7.AbuVulkanik
         public AbuSession session;
         public GameCommand command;
         private XRSimpleInteractable interactable;
+        public int UIClickCount { get; private set; }
+        public void OnUIClick()
+        {
+            if (session == null || session.Phase != GamePhase.PPE || !session.CanAct) return;
+            UIClickCount++;
+            session.Request(command);
+        }
         private void Awake()
         {
             interactable = GetComponent<XRSimpleInteractable>();
