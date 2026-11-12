@@ -8,6 +8,10 @@ namespace Kelompok7.AbuVulkanik
         public AshZone zone;
         public Renderer surface;
         public Transform visual;
+        public Color dryColor = new Color(.56f, .5f, .43f);
+        public Color wetColor = new Color(.19f, .22f, .25f);
+        [Range(.01f, 1f)] public float removalPerStroke = .36f;
+        public bool fadeWithRemaining;
         public float Remaining { get; private set; } = 1f;
         public float Moisture { get; private set; }
         public bool Cleaned => Remaining <= .01f;
@@ -16,8 +20,12 @@ namespace Kelompok7.AbuVulkanik
         private Vector3 size;
         private bool initialized;
         private float nextStroke;
+        private MaterialPropertyBlock properties;
+        private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
+        private static readonly int ColorProperty = Shader.PropertyToID("_Color");
+        private static readonly int GltfBaseColor = Shader.PropertyToID("baseColorFactor");
 
-        private void Initialize() { if (initialized) return; size = visual.localScale; initialized = true; }
+        private void Initialize() { if (initialized) return; size = visual.localScale; properties = new MaterialPropertyBlock(); initialized = true; }
         private void Awake() { Initialize(); Paint(); }
         public void Spray(float seconds)
         {
@@ -46,7 +54,7 @@ namespace Kelompok7.AbuVulkanik
                 { session.Say("Hentikan pekerjaan elektronik. Putuskan sumber listrik dengan tombol MCB MATI terlebih dahulu."); return; }
                 Moisture = .5f;
             }
-            Remaining = Mathf.Max(0, Remaining - .36f);
+            Remaining = Mathf.Max(0, Remaining - removalPerStroke);
             Paint();
             session.CheckProgress();
         }
@@ -57,8 +65,20 @@ namespace Kelompok7.AbuVulkanik
             if (!initialized) Initialize();
             surface.enabled = !Cleaned;
             var collider = GetComponent<Collider>(); if (collider != null) collider.enabled = !Cleaned;
-            visual.localScale = new Vector3(size.x * Mathf.Max(.05f, Remaining), size.y, size.z * Mathf.Max(.05f, Remaining));
-            AbuSession.SetColor(surface, Moisture >= .3f ? new Color(.19f, .22f, .25f) : new Color(.56f, .5f, .43f));
+            // Shrink coverage as well as fading transparent glTF ash; never edit the shared material.
+            float coverage = fadeWithRemaining ? Mathf.Sqrt(Remaining) : Remaining;
+            visual.localScale = new Vector3(size.x * Mathf.Max(.05f, coverage), size.y, size.z * Mathf.Max(.05f, coverage));
+            Color color = Moisture >= .3f ? wetColor : dryColor;
+            if (fadeWithRemaining) color.a *= Remaining;
+            surface.GetPropertyBlock(properties);
+            var material = surface.sharedMaterial;
+            if (material != null)
+            {
+                if (material.HasProperty(BaseColor)) properties.SetColor(BaseColor, color);
+                if (material.HasProperty(ColorProperty)) properties.SetColor(ColorProperty, color);
+                if (material.HasProperty(GltfBaseColor)) properties.SetColor(GltfBaseColor, color);
+            }
+            surface.SetPropertyBlock(properties);
         }
     }
 }
