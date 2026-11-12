@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using Kelompok7.AbuVulkanik;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Readers;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion.Movement;
@@ -14,6 +16,7 @@ public sealed class SimulatorLocomotionSafety : MonoBehaviour
 {
     [SerializeField] private XRDeviceSimulator simulator;
     [SerializeField] private ContinuousMoveProvider moveProvider;
+    public AbuSeatedPlayer roomPlayer;
 
     private XRInputValueReader<Vector2> leftInput;
     private XRInputValueReader<Vector2> rightInput;
@@ -49,6 +52,19 @@ public sealed class SimulatorLocomotionSafety : MonoBehaviour
         Vector2 movement = handSelected && thumbstickMode && action != null && action.enabled
             ? action.ReadValue<Vector2>()
             : Vector2.zero;
+        if (roomPlayer != null && roomPlayer.RoomExplorationActive)
+        {
+            movement = Vector2.zero;
+            var keyboard = Keyboard.current;
+            if (!simulator.manipulatingLeftDevice && !simulator.manipulatingRightDevice && keyboard != null)
+            {
+                float x = (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1 : 0)
+                    - (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? 1 : 0);
+                float y = (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1 : 0)
+                    - (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? 1 : 0);
+                movement = Vector2.ClampMagnitude(new Vector2(x, y), 1);
+            }
+        }
 
         // Feed a single vector, even if both hands are selected, to avoid doubled speed.
         leftInput.manualValue = movement;

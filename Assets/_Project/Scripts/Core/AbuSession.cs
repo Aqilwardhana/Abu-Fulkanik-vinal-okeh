@@ -14,6 +14,7 @@ namespace Kelompok7.AbuVulkanik
         public XROrigin player;
         public AbuFeedback feedback;
         public AbuHud hud;
+        public AbuLocationTransition locations;
         public Renderer electronicScreen;
         public Renderer bagSeal;
         public GamePhase Phase { get; private set; } = GamePhase.Menu;
@@ -28,7 +29,7 @@ namespace Kelompok7.AbuVulkanik
         public bool BagClosed { get; private set; }
         public float WashProgress { get; private set; }
         public int Deposited => deposited.Count;
-        public bool CanAct => !Paused && Phase >= GamePhase.PPE && Phase <= GamePhase.Waste;
+        public bool CanAct => !Paused && (locations == null || !locations.IsTransitioning) && Phase >= GamePhase.PPE && Phase <= GamePhase.Waste;
         public bool ReduceEffects { get; private set; } = true;
         public string LastFeedback { get; private set; } = "Pak Relawan: Duduk nyaman. Bacalah petunjuk, lalu mulai.";
         public IReadOnlyList<string> Mistakes => mistakes;
@@ -83,7 +84,7 @@ namespace Kelompok7.AbuVulkanik
             Execute(command);
         }
 
-        public void Request(GameCommand command) { pending = command; }
+        public void Request(GameCommand command) { if (locations == null || !locations.IsTransitioning) pending = command; }
 
         private void Execute(GameCommand command)
         {
@@ -96,7 +97,7 @@ namespace Kelompok7.AbuVulkanik
             {
                 // Device tracking: adjust only the floor offset; never force camera rotation.
                 player.CameraYOffset = 1.15f;
-                Say("Tinggi pandang duduk diatur. Semua tugas berada di meja depan; tidak perlu berjalan.");
+                Say("Tinggi pandang duduk diatur. Berpindah lokasi melalui transisi; tidak perlu berjalan.");
                 return;
             }
             if (!CanAct) return;
@@ -138,6 +139,18 @@ namespace Kelompok7.AbuVulkanik
             }
             Say("APD dikenakan. Napas: " + Mark(MaskOn) + " | Mata: " + Mark(GogglesOn) + " | Tangan: " + Mark(GlovesOn));
             return true;
+        }
+
+        public void Unequip(AbuItem item)
+        {
+            switch (item.kind)
+            {
+                case ItemKind.Mask: MaskOn = false; break;
+                case ItemKind.Goggles: GogglesOn = false; break;
+                case ItemKind.Gloves: GlovesOn = false; break;
+                default: return;
+            }
+            if (Phase == GamePhase.PPE) Say(item.name + " dilepas. Dekatkan kembali ke wajah/tangan dan tekan trigger untuk memakai.");
         }
 
         public void TripElectronics()
@@ -212,12 +225,18 @@ namespace Kelompok7.AbuVulkanik
 
         private void SetPhase(GamePhase phase)
         {
+            if (locations != null) locations.Travel(phase, () => ApplyPhase(phase));
+            else ApplyPhase(phase);
+        }
+
+        private void ApplyPhase(GamePhase phase)
+        {
             Phase = phase; advanceAt = -1; Paused = false;
             for (int i = 0; i < stageRoots.Length; i++) stageRoots[i].SetActive((int)phase == i + 1);
             toolRack.SetActive(phase == GamePhase.Outside || phase == GamePhase.Inside);
             foreach (var tool in tools) tool.gameObject.SetActive(tool.kind == ToolKind.Sprayer || (tool.kind == ToolKind.Broom ? phase == GamePhase.Outside : phase == GamePhase.Inside));
-            if (phase == GamePhase.PPE) Say("Ambil APD dengan genggam, lalu tekan trigger untuk mengenakan. N95, goggles, dan sarung tangan wajib lengkap.");
-            if (phase == GamePhase.Outside) Say("Basahi setiap petak abu dengan sprayer (trigger), lalu gerakkan kepala sapu menyentuh abu lembap. Jangan menyapu kering.");
+            if (phase == GamePhase.PPE) Say("Dekati meja APD. Genggam, dekatkan ke wajah/tangan, lalu tekan trigger. Genggam APD yang terpasang untuk melepasnya.");
+            if (phase == GamePhase.Outside) Say("HALAMAN RUMAH BESAR. Lihat abu di paving bawah. Genggam sprayer + trigger sampai abu gelap, lalu gerakkan kepala sapu pada abu basah. Jangan menyapu kering.");
             if (phase == GamePhase.Inside) Say("Matikan listrik di MCB. Celup ujung lap ke mangkuk air, lalu usap abu pada meja dan perangkat. Jangan semprot elektronik.");
             if (phase == GamePhase.Waste) Say("Abu telah dikumpulkan menjadi 3 bungkusan basah. Genggam dan lepaskan ke karung, ikat, lalu cuci tangan.");
             if (phase == GamePhase.Results) { feedback.Calm(); Say("Sesi selesai. Terapkan urutan APD - basahi - bersihkan - limbah tertutup - cuci tangan. Ini simulasi edukasi, bukan instruksi klinis."); }
