@@ -40,7 +40,7 @@ namespace Kelompok7.AbuVulkanik
             if (compactRoom)
             {
                 roomObjectiveText.text = session.Phase == GamePhase.PPE
-                    ? "Genggam APD (G), lalu tekan F.\nLengkapi perlengkapan keselamatan."
+                    ? "PERSIAPAN APD\nGenggam dengan G, lalu pakai dengan F."
                     : "Jelajahi halaman depan.\nWASD bergerak; lepaskan untuk berhenti.";
                 roomChecklistText.text = "N95 " + AbuSession.Mark(session.MaskOn) + " | Goggles " + AbuSession.Mark(session.GogglesOn)
                     + "\nSarung tangan " + AbuSession.Mark(session.GlovesOn);
