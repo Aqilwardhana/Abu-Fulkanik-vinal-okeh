@@ -1,4 +1,5 @@
 {
+    "version": 1,
     "name": "XR Device Simulator Controls",
     "maps": [
         {
@@ -54,7 +55,7 @@
                     "name": "Toggle Manipulate Body",
                     "type": "Button",
                     "id": "c81093ea-c17e-4430-a3df-bccabef74af4",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -99,7 +100,7 @@
                     "name": "Cycle Devices",
                     "type": "Button",
                     "id": "d728c6fb-4deb-4268-9110-d64c7861cd17",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -510,7 +511,7 @@
                 {
                     "name": "",
                     "id": "5dacc4c7-2e70-4500-8c72-99595c72b49e",
-                    "path": "<Keyboard>/tab",
+                    "path": "<Keyboard>/f8",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -554,7 +555,7 @@
                 {
                     "name": "",
                     "id": "51f71c9d-9024-4bdd-8ea6-19b987e261b1",
-                    "path": "<Keyboard>/u",
+                    "path": "<Keyboard>/tab",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
