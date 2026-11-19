@@ -30,9 +30,10 @@ namespace Kelompok7.AbuVulkanik
         private InputAction toggle;
         private XRDeviceSimulator simulator;
         private bool pendingToggle;
+        private bool outsideStarted;
         private bool[] sweeping;
         private Vector3[] originalScale;
-        private string feedback = "Dua gundukan demo: basahi dahulu, lalu sapu.";
+        private string feedback = "Dua petak demo: basahi dahulu, lalu sapu.";
         private float nextUse, nextText;
         private readonly RaycastHit[] hits = new RaycastHit[32];
 
@@ -61,6 +62,10 @@ namespace Kelompok7.AbuVulkanik
         private void LateUpdate()
         {
             bool outside = session.Phase == GamePhase.Outside;
+            if (outside)
+                outsideStarted = true;
+            else if (outsideStarted && (session.Phase == GamePhase.Menu || session.Phase == GamePhase.PPE))
+                ResetPiles();
             if (toolContainer.activeSelf != outside) toolContainer.SetActive(outside);
             if (instructionPanel.activeSelf != Active) instructionPanel.SetActive(Active);
             for (int i = 0; i < piles.Length; i++)
@@ -79,7 +84,7 @@ namespace Kelompok7.AbuVulkanik
                 bool show = Active && tools.Any(t => t.Grab != null && t.Grab.isSelected);
                 if (show)
                 {
-                    bool target = Target(out int index, out Vector3 end);
+                    bool target = Target(out _, out _, out Vector3 end);
                     var start = rightInteractor.curveOrigin.position;
                     show = Finite(start) && Finite(end) && (end - start).sqrMagnitude > .0001f;
                     if (show)
@@ -99,17 +104,31 @@ namespace Kelompok7.AbuVulkanik
                 : "DEMO 2 ABU · TANGAN KANAN\nGrip: ambil / tahan alat\nTrigger: basahi atau sapu abu basah\nLepas Grip: jatuhkan alat\nA: pasang/lepas persisten (opsional)\n";
             instructionText.text += "\n" + feedback + "\n" + Cleaned + "/2 Abu Dibersihkan";
         }
+
+        private void ResetPiles()
+        {
+            outsideStarted = false;
+            StopAllCoroutines();
+            feedback = "Dua petak demo: basahi dahulu, lalu sapu.";
+            for (int i = 0; i < piles.Length; i++)
+            {
+                piles[i].transform.localScale = originalScale[i];
+                piles[i].ResetDry();
+                sweeping[i] = false;
+            }
+        }
         public bool OtherToolSelected(AbuDemoTool tool) =>
             tools.Any(t => t != tool && t.Grab != null && t.Grab.isSelected);
 
         private static bool Finite(Vector3 p) => !float.IsNaN(p.x) && !float.IsNaN(p.y) && !float.IsNaN(p.z)
             && !float.IsInfinity(p.x) && !float.IsInfinity(p.y) && !float.IsInfinity(p.z);
-        private bool Target(out int index, out Vector3 end)
+        private bool Target(out int index, out AbuAshPatch terrace, out Vector3 end)
         {
             var origin = rightInteractor.curveOrigin;
-            end = origin.position + origin.forward * range; index = -1;
+            end = origin.position + origin.forward * range; index = -1; terrace = null;
             if (!Finite(end) || !Finite(origin.position)) return false;
-            int count = Physics.RaycastNonAlloc(origin.position, origin.forward, hits, range, ~0, QueryTriggerInteraction.Collide);
+            int count = Physics.RaycastNonAlloc(origin.position, origin.forward, hits, range,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide);
             float nearest = float.PositiveInfinity; Collider found = null;
             for (int i = 0; i < count; i++)
             {
@@ -118,16 +137,31 @@ namespace Kelompok7.AbuVulkanik
                     hit.collider.GetComponentInParent<AbuDemoTool>() != null || hit.distance >= nearest) continue;
                 nearest = hit.distance; found = hit.collider; end = hit.point;
             }
-            if (found != null) index = System.Array.IndexOf(piles, found.GetComponentInParent<global::AshPatch>());
-            return index >= 0;
+            if (found == null) return false;
+            index = System.Array.IndexOf(piles, found.GetComponentInParent<global::AshPatch>());
+            if (index >= 0) return true;
+            var patch = found.GetComponentInParent<AbuAshPatch>();
+            if (patch != null && patch.session == session && patch.IsOutside && !patch.Cleaned)
+                terrace = patch;
+            return terrace != null;
         }
 
         public void Use(AbuDemoTool tool)
         {
             if (!Active || Time.unscaledTime < nextUse) return;
             nextUse = Time.unscaledTime + .12f;
-            if (Target(out int i, out Vector3 end))
+            if (Target(out int i, out var terrace, out _))
             {
+                if (terrace != null)
+                {
+                    if (tool.kind == AbuDemoTool.Kind.WateringCan)
+                        terrace.Spray(.28f);
+                    else
+                        terrace.Stroke(ToolKind.Broom, false);
+                    feedback = terrace.Cleaned ? "Petak sudah bersih." :
+                        terrace.Moisture >= .3f ? "Petak basah: gunakan sapu." : "Basahi petak sebelum menyapu.";
+                    return;
+                }
                 var ash = piles[i];
                 if (tool.kind == AbuDemoTool.Kind.WateringCan)
                 {
@@ -161,7 +195,7 @@ namespace Kelompok7.AbuVulkanik
             }
             ash.Clean(); // Existing state is the sole authority; no duplicate scoring.
             pileTargets[i].enabled = false;
-            feedback = Cleaned == 2 ? "Demo selesai." : "Abu dibersihkan. Lanjutkan gundukan kedua.";
+            feedback = Cleaned == 2 ? "Demo selesai." : "Abu dibersihkan. Lanjutkan ke petak kedua.";
             if (Cleaned == 2) session.Say("2/2 Abu Dibersihkan");
         }
         private void OnDisable()

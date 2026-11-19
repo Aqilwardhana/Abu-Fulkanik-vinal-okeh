@@ -236,7 +236,7 @@ namespace Kelompok7.AbuVulkanik
             toolRack.SetActive(phase == GamePhase.Outside || phase == GamePhase.Inside);
             foreach (var tool in tools) tool.gameObject.SetActive(tool.kind == ToolKind.Sprayer || (tool.kind == ToolKind.Broom ? phase == GamePhase.Outside : phase == GamePhase.Inside));
             if (phase == GamePhase.PPE) Say("Genggam APD dengan G, lalu tekan F. Genggam APD terpasang untuk melepasnya.");
-            if (phase == GamePhase.Outside) Say("Tiba di halaman depan. WASD untuk menjelajah. Abu baru masih dalam tahap penataan.");
+            if (phase == GamePhase.Outside) Say("Tiba di halaman depan. Basahi petak abu, lalu bersihkan dengan sapu.");
             if (phase == GamePhase.Inside) Say("Matikan listrik di MCB. Celup ujung lap ke mangkuk air, lalu usap abu pada meja dan perangkat. Jangan semprot elektronik.");
             if (phase == GamePhase.Waste) Say("Abu telah dikumpulkan menjadi 3 bungkusan basah. Genggam dan lepaskan ke karung, ikat, lalu cuci tangan.");
             if (phase == GamePhase.Results) { feedback.Calm(); Say("Sesi selesai. Terapkan urutan APD - basahi - bersihkan - limbah tertutup - cuci tangan. Ini simulasi edukasi, bukan instruksi klinis."); }

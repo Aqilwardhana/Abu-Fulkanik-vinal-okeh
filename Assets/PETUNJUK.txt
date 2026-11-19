@@ -1,0 +1,12 @@
+ASET ABU VULKANIK NATURAL - UNITY 6 URP
+
+1. Ekstrak ZIP ini. Salin folder Assets/AbuVulkanikNatural ke folder Assets proyek Unity kamu.
+2. Tunggu Unity selesai compile. Pilih menu Tools > Abu Vulkanik > Buat Prefab Abu Natural.
+3. Buka Assets/AbuVulkanikNatural/Generated, lalu drag Abu_Vulkanik_Natural.prefab ke Scene.
+4. Sesuaikan posisi Y agar sedikit di atas permukaan lantai. Duplikasi prefab jika ingin lebih banyak area abu.
+
+PENTING:
+- Aset ini untuk TAMPILAN abu saja, belum terhubung ke sapu/air atau AshPatch.
+- Jangan hapus objek abu lama sebelum hasil prefab baru terlihat bagus.
+- Jangan edit skrip AshPatch yang sudah ada.
+- Jika abu tidak terlihat, periksa apakah prefab berada tepat di atas lantai dan URP aktif.
