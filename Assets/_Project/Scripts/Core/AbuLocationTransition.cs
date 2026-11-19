@@ -16,6 +16,7 @@ namespace Kelompok7.AbuVulkanik
         [Min(.05f)] public float fadeSeconds = .22f;
         [Min(0)] public float livingRoomEyeHeight;
         [Min(0)] public float frontYardEyeHeight;
+        [Min(0)] public float welcomeEyeHeight;
         public Vector3 livingRoomPresentationOffset;
         [Min(.1f)] public float livingRoomPresentationScale = 1f;
         public bool IsTransitioning { get; private set; }
@@ -34,7 +35,12 @@ namespace Kelompok7.AbuVulkanik
             var horizontal = Vector3.ProjectOnPlane(camera.position - destination.position, Vector3.up);
             float yaw = Vector3.Angle(Vector3.ProjectOnPlane(camera.forward, Vector3.up), destination.forward);
             float floorDifference = Mathf.Abs(session.player.transform.position.y - destination.position.y);
-            if (horizontal.sqrMagnitude < .0001f && yaw < .1f && floorDifference < .01f)
+            float targetHeight = destination == welcomePoint ? welcomeEyeHeight
+                : destination == livingRoomPoint ? livingRoomEyeHeight
+                : destination == frontYardPoint ? frontYardEyeHeight : 0;
+            float heightDifference = targetHeight > 0
+                ? Mathf.Abs(camera.position.y - session.player.transform.position.y - targetHeight) : 0;
+            if (horizontal.sqrMagnitude < .0001f && yaw < .1f && floorDifference < .01f && heightDifference < .01f)
             {
                 PlacePresentation(destination);
                 arrived();
@@ -59,7 +65,8 @@ namespace Kelompok7.AbuVulkanik
                     // Adjust the rig offset to the configured eye height, never the tracked camera pose.
                     var offset = origin.CameraFloorOffsetObject.transform;
                     if (!capturedFloorOffset) { normalFloorOffset = offset.localPosition.y; capturedFloorOffset = true; }
-                    float targetEyeHeight = destination == livingRoomPoint ? livingRoomEyeHeight
+                    float targetEyeHeight = destination == welcomePoint ? welcomeEyeHeight
+                        : destination == livingRoomPoint ? livingRoomEyeHeight
                         : destination == frontYardPoint ? frontYardEyeHeight : 0;
                     if (targetEyeHeight > 0)
                     {

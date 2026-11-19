@@ -4,6 +4,8 @@ using UnityEngine.XR.Interaction.Toolkit.Locomotion;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion.Movement;
 using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation;
+using UnityEngine.InputSystem.XR;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 namespace Kelompok7.AbuVulkanik
 {
@@ -18,6 +20,7 @@ namespace Kelompok7.AbuVulkanik
         private InputAction equipHeldAction;
         private Transform leftController;
         private Transform rightController;
+        private XRBaseInteractor[] interactors;
         public bool RoomExplorationActive => enableRoomExploration && session != null
             && (session.Phase == GamePhase.PPE || session.Phase == GamePhase.Outside) && session.CanAct;
         private void OnEnable()
@@ -36,6 +39,7 @@ namespace Kelompok7.AbuVulkanik
             simulator = FindFirstObjectByType<XRDeviceSimulator>();
             leftController = GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Left Controller");
             rightController = GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Right Controller");
+            interactors = GetComponentsInChildren<XRBaseInteractor>(true);
         }
 
         private void EquipHeld(InputAction.CallbackContext context)
@@ -57,8 +61,16 @@ namespace Kelompok7.AbuVulkanik
             // Desktop pointer motion must not turn the seated camera without an explicit selector.
             bool selected = simulator.manipulatingLeftDevice || simulator.manipulatingRightDevice
                 || (simulator.manipulateHeadAction != null && simulator.manipulateHeadAction.action.IsPressed());
-            SetEnabled(simulator.mouseDeltaAction, selected);
+            // U selects the simulator's native torso/FPS mode. It rotates the simulated
+            // head and hands together; RMB still means independent HMD-only look.
+            // Never synthesize or write physical XR poses.
+            bool simulatedOnly = !InputSystem.devices.Any(d => d.enabled && d is XRHMD && !(d is XRSimulatedHMD));
+            bool torso = simulatedOnly && simulator.manipulatingFPS;
+            SetEnabled(simulator.mouseDeltaAction, selected || torso);
             SetEnabled(simulator.mouseScrollAction, selected);
+            // Native V reset must not teleport a controller holding an interactable.
+            if (simulatedOnly)
+                SetEnabled(simulator.resetAction, interactors == null || !interactors.Any(i => i != null && i.hasSelection));
             // In the room, WASD belongs to the existing XRI move provider, not device translation.
             SetEnabled(simulator.keyboardXTranslateAction, selected && !RoomExplorationActive);
             SetEnabled(simulator.keyboardYTranslateAction, selected && !RoomExplorationActive);
@@ -76,6 +88,7 @@ namespace Kelompok7.AbuVulkanik
             if (equipHeldAction != null) equipHeldAction.Disable();
             if (simulator == null) return;
             SetEnabled(simulator.mouseDeltaAction, true); SetEnabled(simulator.mouseScrollAction, true);
+            SetEnabled(simulator.resetAction, true);
             SetEnabled(simulator.keyboardXTranslateAction, true); SetEnabled(simulator.keyboardYTranslateAction, true);
             SetEnabled(simulator.keyboardZTranslateAction, true);
         }
