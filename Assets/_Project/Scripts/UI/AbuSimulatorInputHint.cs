@@ -22,16 +22,19 @@ namespace Kelompok7.AbuVulkanik
             if (statusText == null || session == null || session.Phase != GamePhase.Menu
                 || Time.unscaledTime < nextRefresh) return;
             nextRefresh = Time.unscaledTime + .05f;
+            bool leftHover = HoveringStart(leftInteractor);
+            bool rightHover = HoveringStart(rightInteractor);
             if (simulator == null || !simulator.isActiveAndEnabled)
             {
-                Set("VR: arahkan controller ke MULAI, lalu tekan trigger.", new Color(.6f, .9f, 1));
+                Set(leftHover || rightHover ? (leftHover ? "KIRI" : "KANAN") + " · MULAI SIAP · tekan trigger."
+                    : "VR: arahkan controller ke MULAI, lalu tekan trigger.", new Color(.6f, .9f, 1));
                 return;
             }
             bool left = simulator.manipulatingLeftController;
             bool right = simulator.manipulatingRightController;
             if (!left && !right)
             {
-                Set("Fokus tab GAME, lalu tahan SPACE (kanan) / SHIFT kiri (kiri).", new Color(.7f, .86f, 1));
+                Set("U: putar badan + tangan | tahan SHIFT kiri / SPACE untuk membidik.", new Color(.7f, .86f, 1));
                 return;
             }
             if (left && right)
@@ -39,11 +42,8 @@ namespace Kelompok7.AbuVulkanik
                 Set("DUA TANGAN AKTIF: tekan U, lalu tahan SPACE untuk kanan.", new Color(1, .8f, .35f));
                 return;
             }
-            var active = right ? rightInteractor : leftInteractor;
             string hand = right ? "KANAN" : "KIRI";
-            bool hover = active != null && active.TryGetCurrentUIRaycastResult(out var hit)
-                && hit.gameObject != null && startButton != null
-                && hit.gameObject.transform.IsChildOf(startButton.transform);
+            bool hover = right ? rightHover : leftHover;
             if (hover)
             {
                 Set(hand + " · MULAI SIAP · klik kiri sambil tetap menahan pilihan tangan.", new Color(.4f, 1, .65f));
@@ -55,6 +55,11 @@ namespace Kelompok7.AbuVulkanik
             Set(hand + (rotate ? " · PUTAR: arahkan ray ke MULAI." : " · GESER: tekan R untuk mode putar/arah."),
                 new Color(.7f, .86f, 1));
         }
+
+        private bool HoveringStart(NearFarInteractor interactor) =>
+            interactor != null && interactor.TryGetCurrentUIRaycastResult(out var hit)
+            && hit.gameObject != null && startButton != null
+            && hit.gameObject.transform.IsChildOf(startButton.transform);
 
         private void Set(string message, Color color)
         {
