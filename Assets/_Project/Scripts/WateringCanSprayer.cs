@@ -1,10 +1,10 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 /// <summary>
 /// Unity 6 + XR Interaction Toolkit 3.x.
-/// Pegang watering can, lalu tekan H untuk mulai/berhenti menyemprot.
+/// Pegang watering can, lalu tahan Trigger/Activate untuk menyemprot.
 /// Efek berhenti otomatis ketika watering can dilepas.
 /// </summary>
 [DisallowMultipleComponent]
@@ -21,6 +21,9 @@ public class WateringCanSprayer : MonoBehaviour
     private void Awake()
     {
         grabInteractable = GetComponent<XRGrabInteractable>();
+        grabInteractable.activated.AddListener(OnActivated);
+        grabInteractable.deactivated.AddListener(OnDeactivated);
+        grabInteractable.selectExited.AddListener(OnReleased);
 
         // Jika kolom belum diisi, cari efek di seluruh anak watering_can.
         GameObject target = waterEffectRoot != null ? waterEffectRoot : gameObject;
@@ -56,15 +59,14 @@ public class WateringCanSprayer : MonoBehaviour
             return;
         }
 
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard != null && keyboard.hKey.wasPressedThisFrame)
-        {
-            if (isSpraying)
-                StopSpraying();
-            else
-                StartSpraying();
-        }
     }
+
+    private void OnActivated(ActivateEventArgs args)
+    {
+        if (grabInteractable.isSelected) StartSpraying();
+    }
+    private void OnDeactivated(DeactivateEventArgs args) => StopSpraying();
+    private void OnReleased(SelectExitEventArgs args) => StopSpraying();
 
     private void StartSpraying()
     {

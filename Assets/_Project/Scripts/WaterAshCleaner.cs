@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// Hubungkan ke watering_can (objek yang sudah memiliki WateringCanSprayer).
 /// Membaca posisi partikel air yang benar-benar keluar, kemudian memanggil
-/// AshPatch.Wet() dan AshPatch.Clean() jika partikel menyentuh collider abu.
+/// AshPatch.Wet() jika partikel menyentuh collider abu demo. Sapu tetap wajib.
 /// Script AshPatch.cs dan WateringCanSprayer.cs tidak perlu diubah.
 /// </summary>
 [DisallowMultipleComponent]
@@ -16,31 +16,30 @@ public sealed class WaterAshCleaner : MonoBehaviour
     [Header("Pendeteksian partikel ke abu")]
     [SerializeField, Min(0.02f)] private float particleContactRadius = 0.12f;
     [SerializeField, Min(0.02f)] private float checkInterval = 0.08f;
-    [SerializeField, Min(0.1f)] private float wetToCleanSeconds = 1.4f;
 
     private ParticleSystem[] waterSystems;
     private readonly ParticleSystem.Particle[] particles = new ParticleSystem.Particle[256];
     private readonly Collider[] nearbyColliders = new Collider[32];
     private readonly HashSet<AshPatch> touchedThisCheck = new HashSet<AshPatch>();
-    private readonly Dictionary<AshPatch, float> exposureSeconds = new Dictionary<AshPatch, float>();
     private float nextCheckTime;
-    private float lastCheckTime;
 
     private void Awake()
     {
         GameObject source = waterEffectRoot != null ? waterEffectRoot : gameObject;
         waterSystems = source.GetComponentsInChildren<ParticleSystem>(true);
+        demoTool = GetComponent<Kelompok7.AbuVulkanik.AbuDemoTool>();
         if (waterSystems.Length == 0)
             Debug.LogWarning("[WaterAshCleaner] Particle System air tidak ditemukan. Isi Water Effect Root dengan BloodSprayFX.", this);
     }
+    private Kelompok7.AbuVulkanik.AbuDemoTool demoTool;
 
     private void Update()
     {
-        if (waterSystems == null || waterSystems.Length == 0 || Time.time < nextCheckTime)
+        if (demoTool == null || demoTool.demo == null || !demoTool.demo.Active ||
+            demoTool.Grab == null || !demoTool.Grab.isSelected ||
+            waterSystems == null || waterSystems.Length == 0 || Time.time < nextCheckTime)
             return;
 
-        float elapsed = lastCheckTime > 0f ? Mathf.Min(Time.time - lastCheckTime, 0.3f) : checkInterval;
-        lastCheckTime = Time.time;
         nextCheckTime = Time.time + checkInterval;
 
         touchedThisCheck.Clear();
@@ -73,7 +72,8 @@ public sealed class WaterAshCleaner : MonoBehaviour
                     Collider hit = nearbyColliders[j];
                     if (hit == null) continue;
                     AshPatch ash = hit.GetComponentInParent<AshPatch>();
-                    if (ash != null && ash.state != AshPatch.AshState.Clean)
+                    if (ash != null && System.Array.IndexOf(demoTool.demo.piles, ash) >= 0 &&
+                        ash.state != AshPatch.AshState.Clean)
                         touchedThisCheck.Add(ash);
                 }
             }
@@ -84,16 +84,9 @@ public sealed class WaterAshCleaner : MonoBehaviour
         foreach (AshPatch ash in touchedThisCheck)
         {
             if (ash == null) continue;
-            if (ash.state == AshPatch.AshState.Dry)
-                ash.Wet();
+            demoTool.demo.TryWet(ash);
 
-            float exposure;
-            exposureSeconds.TryGetValue(ash, out exposure);
-            exposure += elapsed;
-            exposureSeconds[ash] = exposure;
-
-            if (ash.state == AshPatch.AshState.Wet && exposure >= wetToCleanSeconds)
-                ash.Clean();
+            // Water only wets. AbuTwoPileDemo's broom owns Wet -> Clean and progress.
         }
     }
 }

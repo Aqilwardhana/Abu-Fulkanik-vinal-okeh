@@ -15,6 +15,7 @@ namespace Kelompok7.AbuVulkanik
         public AbuFeedback feedback;
         public AbuHud hud;
         public AbuLocationTransition locations;
+        public AbuTwoPileDemo outdoorCleanup;
         public Renderer electronicScreen;
         public Renderer bagSeal;
         public GamePhase Phase { get; private set; } = GamePhase.Menu;
@@ -35,7 +36,6 @@ namespace Kelompok7.AbuVulkanik
         public IReadOnlyList<string> Mistakes => mistakes;
         private AbuItem[] items;
         private AbuAshPatch[] patches;
-        internal AbuTwoPileDemo OutdoorAsh { get; set; }
         private AbuTool[] tools;
         private readonly HashSet<int> deposited = new HashSet<int>();
         private readonly Dictionary<string, int> deducted = new Dictionary<string, int>();
@@ -181,10 +181,10 @@ namespace Kelompok7.AbuVulkanik
 
         public void CheckProgress()
         {
+            if (Phase == GamePhase.Outside && outdoorCleanup != null) return;
             if (advanceAt > 0) return;
             bool complete = Phase == GamePhase.Outside
-                ? patches.Where(p => p.IsOutside).All(p => p.Cleaned) &&
-                    (OutdoorAsh == null || OutdoorAsh.Cleaned == OutdoorAsh.TargetCount)
+                ? patches.Where(p => p.IsOutside).All(p => p.Cleaned)
                 : Phase == GamePhase.Inside && PowerOff && !ElectricalHazard && patches.Where(p => !p.IsOutside).All(p => p.Cleaned);
             if (!complete) return;
             Say(Phase == GamePhase.Outside ? "Teras bersih. Berikutnya bersihkan perabot di dalam ruangan." : "Perabot dan elektronik aman. Sekarang kumpulkan limbah.");
@@ -200,11 +200,6 @@ namespace Kelompok7.AbuVulkanik
                 float[] weights = { .35f, .25f, .25f, .15f };
                 for (int z = 0; z < 4; z++)
                 {
-                    if (z <= (int)AshZone.Floor && OutdoorAsh != null && OutdoorAsh.TargetCount > 0)
-                    {
-                        result += weights[z] * OutdoorAsh.CleanFraction;
-                        continue;
-                    }
                     var zone = patches.Where(p => (int)p.zone == z).ToArray();
                     if (zone.Length > 0) result += weights[z] * zone.Average(p => 1f - p.Remaining);
                 }
@@ -253,6 +248,7 @@ namespace Kelompok7.AbuVulkanik
         private void ResetSession(bool start)
         {
             Phase = GamePhase.Menu; Paused = false; advanceAt = -1;
+            if (outdoorCleanup != null) outdoorCleanup.ResetForSession();
             feedback.Calm();
             foreach (var item in items) item.ResetItem();
             foreach (var tool in tools) tool.ResetTool();

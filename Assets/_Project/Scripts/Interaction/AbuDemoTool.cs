@@ -17,29 +17,45 @@ namespace Kelompok7.AbuVulkanik
         public ToolState State { get; private set; }
         public XRGrabInteractable Grab { get; private set; }
         public bool IsEquipped => State == ToolState.Equipped;
+        public XRBaseInputInteractor Owner => owner;
         public bool canProcess => isActiveAndEnabled;
         private XRBaseInputInteractor owner;
         private bool converting, waitForGripRelease;
         private Rigidbody body;
+        private Transform homeParent;
         private Vector3 homePosition;
         private Quaternion homeRotation;
-        private bool originalKinematic;
+        private bool homeCaptured, homeKinematic, homeGravity;
         private bool triggerHeld;
-        public Vector3 BroomHead => transform.TransformPoint(0f, -.76f, .05f);
+
+        private void CaptureHome()
+        {
+            if (homeCaptured) return;
+            Grab = GetComponent<XRGrabInteractable>();
+            body = GetComponent<Rigidbody>();
+            homeParent = transform.parent; homePosition = transform.localPosition; homeRotation = transform.localRotation;
+            homeKinematic = body.isKinematic; homeGravity = body.useGravity; homeCaptured = true;
+        }
 
         private void Awake()
         {
+            CaptureHome();
             Grab = GetComponent<XRGrabInteractable>();
             body = GetComponent<Rigidbody>();
-            homePosition = transform.localPosition;
-            homeRotation = transform.localRotation;
-            originalKinematic = body.isKinematic;
             Grab.hoverFilters.Add(this);
             Grab.selectFilters.Add(this);
             Grab.selectEntered.AddListener(Selected);
             Grab.selectExited.AddListener(Released);
             Grab.activated.AddListener(Activated);
             Grab.deactivated.AddListener(_ => triggerHeld = false);
+            body.isKinematic = true;
+            // Sequential tools must not kick one another across the yard on drop.
+            if (demo != null && demo.tools != null)
+                foreach (var other in demo.tools)
+                    if (other != null && other != this)
+                        foreach (var a in GetComponentsInChildren<Collider>(true))
+                            foreach (var b in other.GetComponentsInChildren<Collider>(true))
+                                Physics.IgnoreCollision(a, b, true);
             if (demo != null && demo.session != null)
             {
                 var player = demo.session.player.GetComponent<CharacterController>();
@@ -49,22 +65,13 @@ namespace Kelompok7.AbuVulkanik
             }
         }
 
-        private void OnEnable()
-        {
-            // Keep the authored pose until the player picks up and releases the tool.
-            body.isKinematic = true;
-            transform.SetLocalPositionAndRotation(homePosition, homeRotation);
-            owner = null;
-            waitForGripRelease = false;
-            State = ToolState.Available;
-        }
-
         private bool Allowed(Transform interactor)
         {
-            if (demo == null || !demo.Active || !interactor.IsChildOf(demo.rightHand)) return false;
+            if (demo == null || !demo.Active ||
+                !(interactor.IsChildOf(demo.rightHand) || demo.leftHand != null && interactor.IsChildOf(demo.leftHand))) return false;
             if (waitForGripRelease)
             {
-                if (demo.rightInteractor.selectInput.ReadIsPerformed()) return false;
+                if (owner != null && owner.selectInput.ReadIsPerformed()) return false;
                 waitForGripRelease = false;
             }
             return !demo.OtherToolSelected(this);
@@ -89,9 +96,9 @@ namespace Kelompok7.AbuVulkanik
         private IEnumerator SettleDrop()
         {
             yield return new WaitForFixedUpdate();
-            if (!Grab.isSelected && isActiveAndEnabled)
+            if (body != null && !Grab.isSelected)
             {
-                body.isKinematic = originalKinematic;
+                body.isKinematic = homeKinematic;
                 if (body.isKinematic) yield break;
                 body.linearVelocity = Vector3.zero;
                 body.angularVelocity = Vector3.zero;
@@ -100,13 +107,13 @@ namespace Kelompok7.AbuVulkanik
         private void Activated(ActivateEventArgs args)
         {
             triggerHeld = true;
-            if (demo != null && demo.Active && Grab.isSelected) demo.Use(this, true);
+            if (demo != null && demo.Active && Grab.isSelected) demo.Use(this);
         }
 
         private void Update()
         {
-            if (Grab.isSelected && demo != null && (triggerHeld || kind == Kind.Broom))
-                demo.Use(this, triggerHeld);
+            if (kind == Kind.Broom && Grab.isSelected && demo != null)
+                demo.SweepMotion(this, triggerHeld);
         }
 
         public void ToggleEquip()
@@ -140,6 +147,38 @@ namespace Kelompok7.AbuVulkanik
             if (owner != null && IsEquipped && owner.isPerformingManualInteraction)
                 owner.EndManualInteraction();
             if (demo != null && demo.Equipped == this) demo.Equipped = null;
+        }
+
+        public void ResetForSession()
+        {
+            CaptureHome();
+            StopAllCoroutines();
+            converting = true;
+            if (owner != null && owner.isPerformingManualInteraction) owner.EndManualInteraction();
+            while (Grab.interactorsSelecting.Count > 0)
+                Grab.interactionManager.SelectExit(Grab.interactorsSelecting[0], (IXRSelectInteractable)Grab);
+            converting = false;
+            body.isKinematic = true;
+            transform.SetParent(homeParent, false);
+            transform.SetLocalPositionAndRotation(homePosition, homeRotation);
+            body.position = transform.position; body.rotation = transform.rotation;
+            body.useGravity = homeGravity;
+            triggerHeld = false;
+            owner = null; waitForGripRelease = false; State = ToolState.Available;
+            foreach (var p in GetComponentsInChildren<ParticleSystem>(true))
+                p.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
+
+        public void ReleaseForUI()
+        {
+            if (Grab == null) return;
+            if (owner != null && owner.isPerformingManualInteraction) owner.EndManualInteraction();
+            while (Grab.interactorsSelecting.Count > 0)
+                Grab.interactionManager.SelectExit(Grab.interactorsSelecting[0], (IXRSelectInteractable)Grab);
+            State = ToolState.Dropped;
+            waitForGripRelease = true;
+            foreach (var p in GetComponentsInChildren<ParticleSystem>(true))
+                p.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         }
     }
 }

@@ -28,10 +28,10 @@ namespace Kelompok7.AbuVulkanik
             menuPanel.SetActive(session.Phase == GamePhase.Menu && (session.locations == null || !session.locations.IsTransitioning));
             resultPanel.SetActive(session.Phase == GamePhase.Results);
             pausePanel.SetActive(session.Paused);
-            bool compactRoom = (session.Phase == GamePhase.PPE || session.Phase == GamePhase.Outside) && roomObjectiveHUD != null;
+            bool compactRoom = session.Phase == GamePhase.PPE && roomObjectiveHUD != null;
             if (roomObjectiveHUD != null) roomObjectiveHUD.SetActive(compactRoom && !session.Paused);
             if (gameplayPanel != null)
-                gameplayPanel.SetActive(session.Phase != GamePhase.Menu && session.Phase != GamePhase.Results && !session.Paused && !compactRoom);
+                gameplayPanel.SetActive(session.Phase != GamePhase.Menu && session.Phase != GamePhase.Outside && session.Phase != GamePhase.Results && !session.Paused && !compactRoom);
             validatePPE.SetActive(session.Phase == GamePhase.PPE && !session.Paused);
             string[] names = { "MENU UTAMA", "1 / 4 - PERSIAPAN APD", "2 / 4 - BASAHI LALU SAPU", "3 / 4 - PEMBERSIHAN DALAM RUANG", "4 / 4 - LIMBAH DAN HIGIENITAS", "HASIL SESI" };
             stageText.text = (session.Paused ? "JEDA - " : "") + names[(int)session.Phase];
@@ -39,11 +39,10 @@ namespace Kelompok7.AbuVulkanik
             guideText.text = session.LastFeedback;
             if (compactRoom)
             {
-                roomObjectiveText.text = session.Phase == GamePhase.PPE
-                    ? "PERSIAPAN APD\nGenggam dengan G, lalu pakai dengan F."
-                    : "Jelajahi halaman depan.\nWASD bergerak; lepaskan untuk berhenti.";
-                roomChecklistText.text = "N95 " + AbuSession.Mark(session.MaskOn) + " | Goggles " + AbuSession.Mark(session.GogglesOn)
-                    + "\nSarung tangan " + AbuSession.Mark(session.GlovesOn);
+                roomObjectiveText.text = "<color=#E39A52>TAHAP 2 / PERSIAPAN APD</color>\nGenggam, lalu kenakan perlindungan.";
+                string Status(bool worn) => worn ? "<color=#9CE3BA>TERPASANG</color>" : "<color=#AAB7C0>BELUM DIPAKAI</color>";
+                roomChecklistText.text = "N95  —  " + Status(session.MaskOn) + "\nGoggles  —  " + Status(session.GogglesOn)
+                    + "\nSarung tangan  —  " + Status(session.GlovesOn);
                 roomFeedbackText.text = session.LastFeedback;
             }
             if (session.Phase == GamePhase.PPE) guideText.text += "\nAPD: N95 " + AbuSession.Mark(session.MaskOn) + " | Goggles " + AbuSession.Mark(session.GogglesOn) + " | Sarung " + AbuSession.Mark(session.GlovesOn);
