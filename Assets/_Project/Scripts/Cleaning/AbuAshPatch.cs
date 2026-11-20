@@ -19,6 +19,7 @@ namespace Kelompok7.AbuVulkanik
         public string State => Cleaned ? "CLEANED" : Moisture >= .3f ? "WET" : "DRY";
         private Vector3 size;
         private bool initialized;
+        private bool localSweep;
         private float nextStroke;
         private MaterialPropertyBlock properties;
         private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
@@ -59,17 +60,32 @@ namespace Kelompok7.AbuVulkanik
             session.CheckProgress();
         }
 
-        public void ResetPatch() { Initialize(); Remaining = 1; Moisture = 0; nextStroke = 0; gameObject.SetActive(true); Paint(); }
+        public void SetSweptCoverage(float remaining)
+        {
+            if (!IsOutside || Moisture < .3f || Cleaned) return;
+            localSweep = true;
+            Remaining = remaining <= .04f ? 0f : Mathf.Min(remaining, Remaining);
+            Paint();
+        }
+
+        public void ResetPatch()
+        {
+            Initialize();
+            Remaining = 1; Moisture = 0; nextStroke = 0; localSweep = false;
+            if (TryGetComponent<AshFloorPlacement>(out var placement)) placement.ResetSweep();
+            gameObject.SetActive(true);
+            Paint();
+        }
         private void Paint()
         {
             if (!initialized) Initialize();
             surface.enabled = !Cleaned;
             var collider = GetComponent<Collider>(); if (collider != null) collider.enabled = !Cleaned;
             // Shrink coverage as well as fading transparent glTF ash; never edit the shared material.
-            float coverage = fadeWithRemaining ? Mathf.Sqrt(Remaining) : Remaining;
+            float coverage = localSweep ? 1f : fadeWithRemaining ? Mathf.Sqrt(Remaining) : Remaining;
             visual.localScale = new Vector3(size.x * Mathf.Max(.05f, coverage), size.y, size.z * Mathf.Max(.05f, coverage));
             Color color = Moisture >= .3f ? wetColor : dryColor;
-            if (fadeWithRemaining) color.a *= Remaining;
+            if (fadeWithRemaining && !localSweep) color.a *= Remaining;
             surface.GetPropertyBlock(properties);
             var material = surface.sharedMaterial;
             if (material != null)

@@ -21,16 +21,25 @@ namespace Kelompok7.AbuVulkanik
         private XRBaseInputInteractor owner;
         private bool converting, waitForGripRelease;
         private Rigidbody body;
+        private Vector3 homePosition;
+        private Quaternion homeRotation;
+        private bool originalKinematic;
+        private bool triggerHeld;
+        public Vector3 BroomHead => transform.TransformPoint(0f, -.76f, .05f);
 
         private void Awake()
         {
             Grab = GetComponent<XRGrabInteractable>();
             body = GetComponent<Rigidbody>();
+            homePosition = transform.localPosition;
+            homeRotation = transform.localRotation;
+            originalKinematic = body.isKinematic;
             Grab.hoverFilters.Add(this);
             Grab.selectFilters.Add(this);
             Grab.selectEntered.AddListener(Selected);
             Grab.selectExited.AddListener(Released);
             Grab.activated.AddListener(Activated);
+            Grab.deactivated.AddListener(_ => triggerHeld = false);
             if (demo != null && demo.session != null)
             {
                 var player = demo.session.player.GetComponent<CharacterController>();
@@ -38,6 +47,16 @@ namespace Kelompok7.AbuVulkanik
                     foreach (var c in GetComponentsInChildren<Collider>(true))
                         Physics.IgnoreCollision(c, player, true);
             }
+        }
+
+        private void OnEnable()
+        {
+            // Keep the authored pose until the player picks up and releases the tool.
+            body.isKinematic = true;
+            transform.SetLocalPositionAndRotation(homePosition, homeRotation);
+            owner = null;
+            waitForGripRelease = false;
+            State = ToolState.Available;
         }
 
         private bool Allowed(Transform interactor)
@@ -61,6 +80,7 @@ namespace Kelompok7.AbuVulkanik
         private void Released(SelectExitEventArgs args)
         {
             if (converting) return;
+            triggerHeld = false;
             State = ToolState.Dropped;
             if (demo != null && demo.Equipped == this) demo.Equipped = null;
             waitForGripRelease = true;
@@ -69,15 +89,24 @@ namespace Kelompok7.AbuVulkanik
         private IEnumerator SettleDrop()
         {
             yield return new WaitForFixedUpdate();
-            if (body != null && !body.isKinematic && !Grab.isSelected)
+            if (!Grab.isSelected && isActiveAndEnabled)
             {
+                body.isKinematic = originalKinematic;
+                if (body.isKinematic) yield break;
                 body.linearVelocity = Vector3.zero;
                 body.angularVelocity = Vector3.zero;
             }
         }
         private void Activated(ActivateEventArgs args)
         {
-            if (demo != null && demo.Active && Grab.isSelected) demo.Use(this);
+            triggerHeld = true;
+            if (demo != null && demo.Active && Grab.isSelected) demo.Use(this, true);
+        }
+
+        private void Update()
+        {
+            if (Grab.isSelected && demo != null && (triggerHeld || kind == Kind.Broom))
+                demo.Use(this, triggerHeld);
         }
 
         public void ToggleEquip()
@@ -107,6 +136,7 @@ namespace Kelompok7.AbuVulkanik
 
         private void OnDisable()
         {
+            triggerHeld = false;
             if (owner != null && IsEquipped && owner.isPerformingManualInteraction)
                 owner.EndManualInteraction();
             if (demo != null && demo.Equipped == this) demo.Equipped = null;

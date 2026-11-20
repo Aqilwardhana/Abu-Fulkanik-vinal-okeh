@@ -15,6 +15,13 @@ namespace Kelompok7.AbuVulkanik
         private Matrix4x4 lastFloorPose;
         private bool checkedPose;
         private Vector3[] samples;
+        private const int MaskSize = 48;
+        private Texture2D sweepMask;
+        private Color32[] maskPixels;
+        private MaterialPropertyBlock maskProperties;
+        private static readonly int SweepMask = Shader.PropertyToID("_SweepMask");
+        public bool HasVisibleSurface => isActiveAndEnabled && surface && !surface.forceRenderingOff;
+        public float RemainingCoverage { get; private set; } = 1f;
 
         private void OnEnable()
         {
@@ -44,6 +51,7 @@ namespace Kelompok7.AbuVulkanik
 
         private void OnDisable()
         {
+            ResetSweep();
             if (!mesh)
                 return;
 
@@ -53,6 +61,70 @@ namespace Kelompok7.AbuVulkanik
             else
                 DestroyImmediate(mesh);
             mesh = null;
+        }
+
+        public void ResetSweep()
+        {
+            RemainingCoverage = 1f;
+            if (!sweepMask) return;
+            surface.GetPropertyBlock(maskProperties);
+            maskProperties.SetTexture(SweepMask, Texture2D.whiteTexture);
+            surface.SetPropertyBlock(maskProperties);
+            if (Application.IsPlaying(gameObject))
+                Destroy(sweepMask);
+            else
+                DestroyImmediate(sweepMask);
+            sweepMask = null;
+            maskPixels = null;
+        }
+
+        public float SweepBetween(Vector3 from, Vector3 to)
+        {
+            const float radius = .14f;
+            const float spacing = .05f;
+            if (!sweepMask)
+            {
+                sweepMask = new Texture2D(MaskSize, MaskSize, TextureFormat.RGBA32, false, true)
+                    { name = "Ash sweep coverage", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                maskPixels = new Color32[MaskSize * MaskSize];
+                System.Array.Fill(maskPixels, new Color32(255, 255, 255, 255));
+                maskProperties ??= new MaterialPropertyBlock();
+                surface.GetPropertyBlock(maskProperties);
+                maskProperties.SetTexture(SweepMask, sweepMask);
+                surface.SetPropertyBlock(maskProperties);
+            }
+
+            Vector3 start = transform.InverseTransformPoint(from);
+            Vector3 end = transform.InverseTransformPoint(to);
+            Vector3 worldStart = transform.TransformPoint(new Vector3(start.x, 0, start.z));
+            Vector3 worldEnd = transform.TransformPoint(new Vector3(end.x, 0, end.z));
+            Vector3 stroke = worldEnd - worldStart;
+            float strokeLength = stroke.magnitude;
+            float dose = Mathf.Min(1f, strokeLength / spacing) * .36f;
+            float inverseLengthSquared = strokeLength > .001f ? 1f / stroke.sqrMagnitude : 0f;
+            Vector3 center = transform.position;
+            Vector3 axisX = transform.TransformVector(Vector3.right * footprint.x);
+            Vector3 axisZ = transform.TransformVector(Vector3.forward * footprint.y);
+            float total = 0f, remaining = 0f;
+            for (int y = 0; y < MaskSize; y++)
+            for (int x = 0; x < MaskSize; x++)
+            {
+                var offset = new Vector2((x + .5f) / MaskSize - .5f, (y + .5f) / MaskSize - .5f);
+                Vector3 point = center + axisX * offset.x + axisZ * offset.y;
+                float along = Mathf.Clamp01(Vector3.Dot(point - worldStart, stroke) * inverseLengthSquared);
+                float influence = 1f - Mathf.SmoothStep(0f, 1f,
+                    Vector3.Distance(point, worldStart + stroke * along) / radius);
+                int index = x + y * MaskSize;
+                byte coverage = (byte)Mathf.Max(0, maskPixels[index].r - Mathf.RoundToInt(255f * dose * influence));
+                maskPixels[index] = new Color32(coverage, coverage, coverage, 255);
+                float weight = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.22f, .37f, offset.magnitude));
+                total += weight;
+                remaining += weight * coverage / 255f;
+            }
+            sweepMask.SetPixels32(maskPixels);
+            sweepMask.Apply(false);
+            RemainingCoverage = remaining / total;
+            return RemainingCoverage;
         }
 
         private void BuildMesh()

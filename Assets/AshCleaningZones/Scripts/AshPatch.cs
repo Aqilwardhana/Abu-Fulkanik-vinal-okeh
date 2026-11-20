@@ -3,7 +3,7 @@
 [DisallowMultipleComponent]
 public class AshPatch : MonoBehaviour
 {
-    public enum AshState { Dry, Wet, Clean }
+    public enum AshState { Dry, Wet, Clean, Cleaning }
 
     public AshState state = AshState.Dry;
     public Renderer targetRenderer;
@@ -36,7 +36,7 @@ public class AshPatch : MonoBehaviour
 
         properties ??= new MaterialPropertyBlock();
         targetRenderer.GetPropertyBlock(properties);
-        properties.SetColor(colorProperty, state == AshState.Wet ? wetColor : dryColor);
+        properties.SetColor(colorProperty, state == AshState.Dry ? dryColor : wetColor);
         targetRenderer.SetPropertyBlock(properties);
     }
 
@@ -52,9 +52,16 @@ public class AshPatch : MonoBehaviour
     [ContextMenu("Test: Clean")]
     public void Clean()
     {
-        if (state != AshState.Wet)
+        if (state != AshState.Wet && state != AshState.Cleaning)
             return;
         state = AshState.Clean;
+        Apply();
+    }
+
+    public void SetSweptCoverage(float remaining)
+    {
+        if (state != AshState.Wet && state != AshState.Cleaning) return;
+        state = remaining <= .04f ? AshState.Clean : AshState.Cleaning;
         Apply();
     }
 

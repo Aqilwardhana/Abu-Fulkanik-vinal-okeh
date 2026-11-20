@@ -11,6 +11,7 @@ namespace Kelompok7.AbuVulkanik
         public Transform welcomePoint;
         public Transform livingRoomPoint;
         public Transform frontYardPoint;
+        public Transform outsideEntrancePoint;
         public Transform presentationRoot;
         public CanvasGroup fadeCanvas;
         [Min(.05f)] public float fadeSeconds = .22f;
@@ -29,15 +30,14 @@ namespace Kelompok7.AbuVulkanik
             if (IsTransitioning) return;
             Transform destination = phase == GamePhase.Menu ? welcomePoint
                 : phase == GamePhase.PPE || phase == GamePhase.Inside ? livingRoomPoint
-                : phase == GamePhase.Outside || phase == GamePhase.Waste ? frontYardPoint : null;
+                : phase == GamePhase.Outside ? (outsideEntrancePoint != null ? outsideEntrancePoint : frontYardPoint)
+                : phase == GamePhase.Waste ? frontYardPoint : null;
             if (destination == null) { arrived(); return; }
             var camera = session.player.Camera.transform;
             var horizontal = Vector3.ProjectOnPlane(camera.position - destination.position, Vector3.up);
             float yaw = Vector3.Angle(Vector3.ProjectOnPlane(camera.forward, Vector3.up), destination.forward);
             float floorDifference = Mathf.Abs(session.player.transform.position.y - destination.position.y);
-            float targetHeight = destination == welcomePoint ? welcomeEyeHeight
-                : destination == livingRoomPoint ? livingRoomEyeHeight
-                : destination == frontYardPoint ? frontYardEyeHeight : 0;
+            float targetHeight = EyeHeight(destination);
             float heightDifference = targetHeight > 0
                 ? Mathf.Abs(camera.position.y - session.player.transform.position.y - targetHeight) : 0;
             if (horizontal.sqrMagnitude < .0001f && yaw < .1f && floorDifference < .01f && heightDifference < .01f)
@@ -65,9 +65,7 @@ namespace Kelompok7.AbuVulkanik
                     // Adjust the rig offset to the configured eye height, never the tracked camera pose.
                     var offset = origin.CameraFloorOffsetObject.transform;
                     if (!capturedFloorOffset) { normalFloorOffset = offset.localPosition.y; capturedFloorOffset = true; }
-                    float targetEyeHeight = destination == welcomePoint ? welcomeEyeHeight
-                        : destination == livingRoomPoint ? livingRoomEyeHeight
-                        : destination == frontYardPoint ? frontYardEyeHeight : 0;
+                    float targetEyeHeight = EyeHeight(destination);
                     if (targetEyeHeight > 0)
                     {
                         float currentHeight = Vector3.Dot(origin.Camera.transform.position - origin.transform.position, Vector3.up);
@@ -102,6 +100,13 @@ namespace Kelompok7.AbuVulkanik
                 if (fadeCanvas != null) fadeCanvas.alpha = 0;
                 IsTransitioning = false;
             }
+        }
+
+        private float EyeHeight(Transform destination)
+        {
+            if (destination == welcomePoint) return welcomeEyeHeight;
+            if (destination == livingRoomPoint) return livingRoomEyeHeight;
+            return destination == frontYardPoint || destination == outsideEntrancePoint ? frontYardEyeHeight : 0;
         }
 
         private void PlacePresentation(Transform destination)
