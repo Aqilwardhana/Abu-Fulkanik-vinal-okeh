@@ -1,5 +1,7 @@
 using UnityEngine;
+using System.Linq;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.XR;
 using Kelompok7.AbuVulkanik;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Readers;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation;
@@ -23,10 +25,12 @@ public sealed class SimulatorLocomotionSafety : MonoBehaviour
     private XRInputValueReader.InputSourceMode leftMode;
     private XRInputValueReader.InputSourceMode rightMode;
     private bool overridingInput;
+    private float originalMoveSpeed;
 
     private void Update()
     {
-        if (simulator == null || moveProvider == null || !simulator.isActiveAndEnabled)
+        if (simulator == null || moveProvider == null || !simulator.isActiveAndEnabled ||
+            InputSystem.devices.Any(d => d.enabled && d is XRHMD && !(d is XRSimulatedHMD)))
         {
             RestoreInput();
             return;
@@ -41,6 +45,7 @@ public sealed class SimulatorLocomotionSafety : MonoBehaviour
 
             leftMode = leftInput.inputSourceMode;
             rightMode = rightInput.inputSourceMode;
+            originalMoveSpeed = moveProvider.moveSpeed;
             leftInput.inputSourceMode = XRInputValueReader.InputSourceMode.ManualValue;
             rightInput.inputSourceMode = XRInputValueReader.InputSourceMode.ManualValue;
             overridingInput = true;
@@ -54,6 +59,7 @@ public sealed class SimulatorLocomotionSafety : MonoBehaviour
             : Vector2.zero;
         if (roomPlayer != null && roomPlayer.RoomExplorationActive)
         {
+            moveProvider.moveSpeed = roomPlayer.session.Phase == GamePhase.Outside ? 2.7f : originalMoveSpeed;
             movement = Vector2.zero;
             var keyboard = Keyboard.current;
             if (!simulator.manipulatingLeftDevice && !simulator.manipulatingRightDevice && keyboard != null)
@@ -85,6 +91,7 @@ public sealed class SimulatorLocomotionSafety : MonoBehaviour
         rightInput.manualValue = Vector2.zero;
         leftInput.inputSourceMode = leftMode;
         rightInput.inputSourceMode = rightMode;
+        moveProvider.moveSpeed = originalMoveSpeed;
         overridingInput = false;
     }
 }

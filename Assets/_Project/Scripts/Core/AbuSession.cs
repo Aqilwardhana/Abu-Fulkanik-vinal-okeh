@@ -15,6 +15,7 @@ namespace Kelompok7.AbuVulkanik
         public AbuFeedback feedback;
         public AbuHud hud;
         public AbuLocationTransition locations;
+        public AbuTwoPileDemo outdoorCleanup;
         public Renderer electronicScreen;
         public Renderer bagSeal;
         public GamePhase Phase { get; private set; } = GamePhase.Menu;
@@ -180,6 +181,7 @@ namespace Kelompok7.AbuVulkanik
 
         public void CheckProgress()
         {
+            if (Phase == GamePhase.Outside && outdoorCleanup != null) return;
             if (advanceAt > 0) return;
             bool complete = Phase == GamePhase.Outside
                 ? patches.Where(p => p.IsOutside).All(p => p.Cleaned)
@@ -246,6 +248,7 @@ namespace Kelompok7.AbuVulkanik
         private void ResetSession(bool start)
         {
             Phase = GamePhase.Menu; Paused = false; advanceAt = -1;
+            if (outdoorCleanup != null) outdoorCleanup.ResetForSession();
             feedback.Calm();
             foreach (var item in items) item.ResetItem();
             foreach (var tool in tools) tool.ResetTool();

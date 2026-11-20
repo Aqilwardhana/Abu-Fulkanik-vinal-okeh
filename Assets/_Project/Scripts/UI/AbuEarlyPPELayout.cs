@@ -69,7 +69,7 @@ namespace Kelompok7.AbuVulkanik
             rect.sizeDelta = size; rect.localPosition = new Vector3(position.x, position.y, -1);
             text.fontSize = fontSize; text.alignment = TextAnchor.MiddleLeft;
             text.horizontalOverflow = HorizontalWrapMode.Wrap; text.verticalOverflow = VerticalWrapMode.Truncate;
-            text.resizeTextForBestFit = false; text.raycastTarget = false; text.color = new Color(.94f, .97f, 1f);
+            text.resizeTextForBestFit = false; text.raycastTarget = false; text.color = new Color32(242,245,246,255);
         }
 
         private void Apply()
@@ -88,11 +88,11 @@ namespace Kelompok7.AbuVulkanik
             {
                 var color = background.color;
                 restore.Add(() => { if (background != null) background.color = color; });
-                background.color = new Color(.035f, .075f, .105f, .92f);
+                background.color = new Color32(23,36,44,255);
             }
-            TextLayout(hud.roomObjectiveText, new Vector2(0, 139), new Vector2(592, 88), 28);
-            TextLayout(hud.roomChecklistText, new Vector2(0, 45), new Vector2(592, 72), 27);
-            TextLayout(hud.roomFeedbackText, new Vector2(0, -55), new Vector2(592, 112), 24);
+            TextLayout(hud.roomObjectiveText, new Vector2(0, 140), new Vector2(592, 86), 28);
+            TextLayout(hud.roomChecklistText, new Vector2(0, 30), new Vector2(592, 110), 27);
+            TextLayout(hud.roomFeedbackText, new Vector2(0, -73), new Vector2(592, 92), 24);
             Remember(hud.validatePPE.transform);
             hud.validatePPE.transform.localPosition = new Vector3(0, -159, -2);
             hud.validatePPE.transform.localRotation = Quaternion.identity;
