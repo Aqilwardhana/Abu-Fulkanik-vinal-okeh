@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Filtering;
@@ -27,6 +26,7 @@ namespace Kelompok7.AbuVulkanik
         private Quaternion homeRotation;
         private bool homeCaptured, homeKinematic, homeGravity;
         private bool triggerHeld;
+        private bool settleDropPending;
 
         private void CaptureHome()
         {
@@ -81,6 +81,7 @@ namespace Kelompok7.AbuVulkanik
 
         private void Selected(SelectEnterEventArgs args)
         {
+            settleDropPending = false;
             owner = args.interactorObject as XRBaseInputInteractor;
             if (!converting) State = ToolState.Grabbed;
         }
@@ -91,18 +92,18 @@ namespace Kelompok7.AbuVulkanik
             State = ToolState.Dropped;
             if (demo != null && demo.Equipped == this) demo.Equipped = null;
             waitForGripRelease = true;
-            if (isActiveAndEnabled) StartCoroutine(SettleDrop());
+            // XRI can send selectExited while the tool's hierarchy is being disabled.
+            settleDropPending = gameObject.activeInHierarchy && enabled;
         }
-        private IEnumerator SettleDrop()
+        private void FixedUpdate()
         {
-            yield return new WaitForFixedUpdate();
-            if (body != null && !Grab.isSelected)
-            {
-                body.isKinematic = homeKinematic;
-                if (body.isKinematic) yield break;
-                body.linearVelocity = Vector3.zero;
-                body.angularVelocity = Vector3.zero;
-            }
+            if (!settleDropPending) return;
+            settleDropPending = false;
+            if (Grab.isSelected) return;
+            body.isKinematic = homeKinematic;
+            if (body.isKinematic) return;
+            body.linearVelocity = Vector3.zero;
+            body.angularVelocity = Vector3.zero;
         }
         private void Activated(ActivateEventArgs args)
         {
@@ -143,6 +144,7 @@ namespace Kelompok7.AbuVulkanik
 
         private void OnDisable()
         {
+            settleDropPending = false;
             triggerHeld = false;
             if (owner != null && IsEquipped && owner.isPerformingManualInteraction)
                 owner.EndManualInteraction();
@@ -152,7 +154,7 @@ namespace Kelompok7.AbuVulkanik
         public void ResetForSession()
         {
             CaptureHome();
-            StopAllCoroutines();
+            settleDropPending = false;
             converting = true;
             if (owner != null && owner.isPerformingManualInteraction) owner.EndManualInteraction();
             while (Grab.interactorsSelecting.Count > 0)
